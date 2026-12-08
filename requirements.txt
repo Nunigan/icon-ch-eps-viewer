@@ -1,0 +1,13 @@
+# Python 3.11-3.13 (meteodata-lab / ecCodes wheels). Install with:
+#   uv venv --python 3.12 && uv pip install -r requirements.txt
+meteodata-lab[regrid]==0.8.2        # MeteoSwiss library: STAC search, GRIB decoding, ICON regridding
+eccodes-cosmo-resources-python==2.47.0.1  # ecCodes definitions for ICON/COSMO GRIB2
+eccodes==2.47.0
+numpy>=2.0,<3
+xarray>=2025.1
+zarr>=3.1,<4
+pyproj>=3.6
+scipy>=1.11
+requests>=2.31
+fastapi>=0.115
+uvicorn>=0.30

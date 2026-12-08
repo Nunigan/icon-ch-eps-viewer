@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ICON-CH EPS · rain and snow</title>
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <aside id="side">
+    <h1>Rain and snow ensemble</h1>
+    <p class="sub">MeteoSwiss ICON-CH1-EPS / ICON-CH2-EPS</p>
+
+    <div class="field">
+      <label>Model</label>
+      <div class="seg" id="model"></div>
+    </div>
+    <div class="field">
+      <label for="run">Run</label>
+      <select id="run"></select>
+      <p class="note" id="age"></p>
+    </div>
+    <div class="field">
+      <button id="fetch" class="btn">Fetch latest run</button>
+      <p class="note" id="fetchstatus"></p>
+    </div>
+
+    <hr>
+
+    <div class="field">
+      <label>Variable</label>
+      <div class="seg" id="var"></div>
+      <p class="note" id="varnote"></p>
+    </div>
+    <div class="field">
+      <label for="product">Product</label>
+      <select id="product">
+        <option value="mean">Ensemble mean</option>
+        <option value="median">Ensemble median</option>
+        <option value="p10">10th percentile</option>
+        <option value="p90">90th percentile</option>
+        <option value="prob">Exceedance probability</option>
+        <option value="member">Single member</option>
+      </select>
+    </div>
+    <div class="field" id="thrfield">
+      <label>Threshold</label>
+      <div class="seg" id="thr"></div>
+    </div>
+    <div class="field" id="memberfield">
+      <label for="member">Member</label>
+      <select id="member"></select>
+    </div>
+    <div class="field">
+      <label>Accumulation window (hours)</label>
+      <div class="seg" id="window"></div>
+    </div>
+
+    <hr>
+
+    <div class="field">
+      <label>View</label>
+      <div class="seg" id="view">
+        <button data-v="map" class="on">Map</button>
+        <button data-v="stamps">All members</button>
+      </div>
+    </div>
+    <div class="field">
+      <label for="basemap">Basemap</label>
+      <select id="basemap">
+        <option value="ch.swisstopo.pixelkarte-grau">National map, grey</option>
+        <option value="ch.swisstopo.pixelkarte-farbe">National map, colour</option>
+        <option value="ch.swisstopo.swissimage">Aerial imagery</option>
+      </select>
+    </div>
+    <div class="field">
+      <label class="check"><input type="checkbox" id="borders" checked> Cantonal borders</label>
+    </div>
+    <div class="field">
+      <label for="opacity">Overlay opacity <span id="opacityval"></span></label>
+      <input type="range" id="opacity" min="0" max="100" value="75">
+    </div>
+    <div class="field">
+      <button id="export" class="btn secondary">Export map as PNG</button>
+    </div>
+
+    <p class="credits">Forecast data: MeteoSwiss (open data). Basemap and borders: © swisstopo.
+      Background outside Switzerland: Natural Earth.</p>
+  </aside>
+
+  <main>
+    <div id="mapwrap">
+      <div id="map"></div>
+      <div id="info" class="card"></div>
+      <div id="legend" class="card"></div>
+      <div id="readout" class="card" hidden></div>
+      <div id="stamps" hidden>
+        <div id="stampshead"></div>
+        <div id="stampgrid"></div>
+      </div>
+      <div id="empty" hidden>
+        <div class="card">
+          <h2>No run stored yet</h2>
+          <p>Press <b>Fetch latest run</b> on the left, or run
+          <code>python fetch.py --model ch2</code> in a terminal.</p>
+        </div>
+      </div>
+    </div>
+    <div id="timebar">
+      <button id="play" class="btn" title="Play / pause">▶</button>
+      <button id="prev" class="btn secondary" title="One step back">‹</button>
+      <input type="range" id="lead" min="1" max="120" value="6" step="1">
+      <button id="next" class="btn secondary" title="One step forward">›</button>
+      <div id="leadlabel"></div>
+    </div>
+  </main>
+
+  <aside id="plume" hidden>
+    <button id="plumeclose" title="Close">×</button>
+    <h2 id="plumetitle"></h2>
+    <p id="plumeelev"></p>
+    <p class="note" id="plumesub"></p>
+    <div class="chartlegend">
+      <span><i class="k-member"></i>Members</span>
+      <span><i class="k-ctrl"></i>Control</span>
+      <span><i class="k-median"></i>Median</span>
+      <span><i class="k-band"></i>10–90 %</span>
+    </div>
+    <div id="plumebody"></div>
+    <p class="note">Hover for values, click to jump the map to that time. Times in Europe/Zurich.</p>
+  </aside>
+</div>
+<script src="vendor/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
