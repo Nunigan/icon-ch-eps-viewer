@@ -301,7 +301,17 @@ def api_fetch_status():
     return JSONResponse(job.status(), headers={"Cache-Control": "no-store"})
 
 
-app.mount("/", StaticFiles(directory=C.ROOT / "static", html=True), name="static")
+class RevalidatedStatic(StaticFiles):
+    """Static files that the browser re-checks on every load, so an updated
+    dashboard is picked up without a hard refresh."""
+
+    async def get_response(self, path, scope):
+        response = await super().get_response(path, scope)
+        response.headers["Cache-Control"] = "no-cache"
+        return response
+
+
+app.mount("/", RevalidatedStatic(directory=C.ROOT / "static", html=True), name="static")
 
 
 def main() -> None:
