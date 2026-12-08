@@ -162,8 +162,9 @@ const memberName = (m) => (m === 0 ? 'Control' : `Member ${m}`);
 const map = L.map('map', { zoomControl: false, minZoom: 5, maxZoom: 14, zoomSnap: 0.5, attributionControl: false })
   .setView([46.8, 8.25], 8);
 L.control.zoom({ position: 'topright' }).addTo(map);
-L.control.scale({ imperial: false, position: 'bottomright' }).addTo(map);
+// Added first so it sits at the very bottom, below the legend and the scale bar.
 const attribution = L.control.attribution({ prefix: false }).addTo(map);
+L.control.scale({ imperial: false, position: 'bottomright' }).addTo(map);
 attribution.addAttribution(`${ATTR_SWISSTOPO} · ${ATTR_METEO} · ${ATTR_NE}`);
 
 map.createPane('fallback').style.zIndex = 150;
